@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "tasks": [
+    {
+      "id": "stock_batch",
+      "producer": "builder",
+      "reviewers": [
+        "technical",
+        "recipient"
+      ],
+      "checks": [
+        {
+          "id": "code",
+          "path": [
+            "sku"
+          ],
+          "op": "equals",
+          "expected": "demo-002"
+        },
+        {
+          "id": "units",
+          "path": [
+            "units"
+          ],
+          "op": "equals",
+          "expected": 8
+        }
+      ],
+      "max_attempts": 2,
+      "context": {
+        "fixture_candidates": [
+          {
+            "sku": "demo-002",
+            "units": 7
+          },
+          {
+            "sku": "demo-002",
+            "units": 8
+          }
+        ],
+        "review_checks": {
+          "technical": [
+            {
+              "id": "units",
+              "path": [
+                "units"
+              ],
+              "op": "equals",
+              "expected": 8
+            }
+          ],
+          "recipient": [
+            {
+              "id": "code",
+              "path": [
+                "sku"
+              ],
+              "op": "equals",
+              "expected": "demo-002"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

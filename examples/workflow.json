@@ -1,0 +1,158 @@
+{
+  "schema_version": 1,
+  "tasks": [
+    {
+      "id": "scene",
+      "producer": "builder",
+      "reviewers": [
+        "technical",
+        "recipient"
+      ],
+      "requires": [],
+      "checks": [
+        {
+          "id": "subject",
+          "path": [
+            "subject"
+          ],
+          "op": "equals",
+          "expected": "orb"
+        },
+        {
+          "id": "color",
+          "path": [
+            "color"
+          ],
+          "op": "equals",
+          "expected": "blue"
+        },
+        {
+          "id": "count",
+          "path": [
+            "count"
+          ],
+          "op": "equals",
+          "expected": 1
+        },
+        {
+          "id": "motion",
+          "path": [
+            "motion"
+          ],
+          "op": "equals",
+          "expected": "none"
+        }
+      ],
+      "max_attempts": 2,
+      "context": {
+        "brief": "One static blue orb, no camera motion.",
+        "fixture_candidates": [
+          {
+            "subject": "orb",
+            "color": "red",
+            "count": 2,
+            "motion": "camera"
+          },
+          {
+            "subject": "orb",
+            "color": "blue",
+            "count": 1,
+            "motion": "none"
+          }
+        ],
+        "review_checks": {
+          "technical": [
+            {
+              "id": "count",
+              "path": [
+                "count"
+              ],
+              "op": "equals",
+              "expected": 1
+            },
+            {
+              "id": "motion",
+              "path": [
+                "motion"
+              ],
+              "op": "equals",
+              "expected": "none"
+            }
+          ],
+          "recipient": [
+            {
+              "id": "subject",
+              "path": [
+                "subject"
+              ],
+              "op": "equals",
+              "expected": "orb"
+            },
+            {
+              "id": "color",
+              "path": [
+                "color"
+              ],
+              "op": "equals",
+              "expected": "blue"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "summary",
+      "producer": "builder",
+      "reviewers": [
+        "technical",
+        "recipient"
+      ],
+      "requires": [
+        "scene"
+      ],
+      "checks": [
+        {
+          "id": "text",
+          "path": [
+            "summary"
+          ],
+          "op": "equals",
+          "expected": "blue orb verified"
+        }
+      ],
+      "max_attempts": 1,
+      "context": {
+        "projection": {
+          "dependency": "scene",
+          "keys": [
+            "color",
+            "subject"
+          ],
+          "output": "summary",
+          "suffix": " verified"
+        },
+        "review_checks": {
+          "technical": [
+            {
+              "id": "summary_exists",
+              "path": [
+                "summary"
+              ],
+              "op": "nonempty"
+            }
+          ],
+          "recipient": [
+            {
+              "id": "text",
+              "path": [
+                "summary"
+              ],
+              "op": "equals",
+              "expected": "blue orb verified"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
