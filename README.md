@@ -1,8 +1,8 @@
-<p align="center"><img src="media/hero.svg" width="100%" alt="ORZZ Core Community Edition. A result is not proof. A failed candidate is rejected; a corrected candidate is verified."></p>
+<p align="center"><img src="media/hero.svg" width="100%" alt="FABULA CORE. A result is not proof. A failed candidate is rejected; a corrected candidate is verified."></p>
 
-# ORZZ Core Community Edition
+# FABULA CORE
 
-A small, provider-neutral Python workflow engine for work that needs evidence, not just a declaration of completion. **v0.1.0 preview**.
+A small, provider-neutral Python workflow engine for work that needs evidence, not just a declaration of completion. **v0.1.1 preview**. Previously released as ORZZ Core Community Edition v0.1.0; this is the same public project with a new name. The older tag is preserved. New imports and CLI commands use `fabula_core`.
 
 Build a task graph, register a producer and separate reviewers, declare measurable requirements, and inspect the resulting evidence. If a candidate fails, the engine passes feedback to the producer and retries within a configured limit. Incomplete dependencies block downstream work. An optional human approval gate binds approval to the exact candidate and workflow context.
 
@@ -13,7 +13,7 @@ This independent codebase contains no private ORZZ Brain, production assets, pri
 Clone the repository, enter its root and run:
 
 ```sh
-python3 -m orzz_core examples/workflow.json
+python3 -m fabula_core examples/workflow.json
 python3 -m unittest discover -s tests -v
 ```
 
@@ -26,13 +26,13 @@ Return codes: 0 complete, 2 blocked/failed/awaiting approval, 1 invalid configur
 ### Approval example
 
 ```sh
-python3 -m orzz_core examples/approval.json
+python3 -m fabula_core examples/approval.json
 ```
 
 Expect exit code 2 and `awaiting_approval`, even if all checks pass. Inspect the artifact, then pass the exact `candidate_sha256` for `scene` only if you approve it:
 
 ```sh
-python3 -m orzz_core examples/approval.json --approve scene=YOUR_CANDIDATE_SHA256
+python3 -m fabula_core examples/approval.json --approve scene=YOUR_CANDIDATE_SHA256
 ```
 
 The CLI replays the whole workflow on this invocation; no snapshots or resume are implemented. An approval therefore works only when replay produces precisely the same candidate and context. Use pure deterministic adapters, never replay a side-effecting or billable adapter without separate authorization. A changed artifact, context or manifest invalidates the approval. This is **content binding, not authentication**. The caller must enforce human identity and authorization; invoking this demo with an arbitrary digest does not prove a human approved anything.
@@ -47,7 +47,7 @@ The CLI replays the whole workflow on this invocation; no snapshots or resume ar
 | `engine.py` | Explicit adapter registry, bounded corrections, veto and approval gates |
 | `demo.py` | Replaceable offline fixture adapters and synthetic data |
 
-Use the library via `orzz_core.Registry` and `orzz_core.run(manifest, registry, approvals)`. Register your own trusted adapters implementing `produce(request)` and `review(request)`; a manifest references registered IDs, never import paths. Each reviewer receives the same frozen JSON candidate and context without another reviewer's verdict. See [adapter tutorial](docs/adapters.md) and the [pocket example](examples/custom_workflow.py). Execute `python3 -m orzz_core examples/inventory.json` to reuse the very same fixture adapters for an unrelated inventory task containing a deliberately incorrect first candidate. The workflow JSON alone changes.
+Use the library via `fabula_core.Registry` and `fabula_core.run(manifest, registry, approvals)`. Register your own trusted adapters implementing `produce(request)` and `review(request)`; a manifest references registered IDs, never import paths. Each reviewer receives the same frozen JSON candidate and context without another reviewer's verdict. See [adapter tutorial](docs/adapters.md) and the [pocket example](examples/custom_workflow.py). Execute `python3 -m fabula_core examples/inventory.json` to reuse the very same fixture adapters for an unrelated inventory task containing a deliberately incorrect first candidate. The workflow JSON alone changes.
 
 ## Boundaries and roadmap
 

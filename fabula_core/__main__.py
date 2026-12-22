@@ -7,7 +7,7 @@ from .engine import run
 from .demo import registry
 
 def main():
-    parser = argparse.ArgumentParser(description="ORZZ Core offline example")
+    parser = argparse.ArgumentParser(description="FABULA CORE offline example")
     parser.add_argument("manifest", type=Path)
     parser.add_argument("--approve", action="append", default=[], metavar="TASK=SHA256")
     args = parser.parse_args()

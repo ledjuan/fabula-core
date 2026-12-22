@@ -1,9 +1,9 @@
-# ORZZ Core Community Edition
+# FABULA CORE
 
-Motore Python modulare per workflow basati su requisiti ed evidenze, versione preliminare 0.1.0. Il risultato deve superare controlli deterministici e due revisioni distinte prima di sbloccare le dipendenze; le correzioni sono limitate e l'eventuale approvazione riguarda il contenuto preciso del candidato.
+Motore Python modulare per workflow basati su requisiti ed evidenze, versione preliminare 0.1.1. È lo stesso progetto pubblico già rilasciato come ORZZ Core Community Edition v0.1.0, ora con il nome FABULA CORE e il modulo Python `fabula_core`. Il risultato deve superare controlli deterministici e due revisioni distinte prima di sbloccare le dipendenze; le correzioni sono limitate e l'eventuale approvazione riguarda il contenuto preciso del candidato.
 
 ```sh
-python3 -m orzz_core examples/workflow.json
+python3 -m fabula_core examples/workflow.json
 python3 -m unittest discover -s tests -v
 ```
 

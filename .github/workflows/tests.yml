@@ -15,6 +15,6 @@ jobs:
         with:
           python-version: ${{ matrix.python }}
       - run: python -m unittest discover -s tests -v
-      - run: python -m orzz_core examples/workflow.json
-      - run: python -m orzz_core examples/inventory.json
+      - run: python -m fabula_core examples/workflow.json
+      - run: python -m fabula_core examples/inventory.json
       - run: python -m examples.custom_workflow

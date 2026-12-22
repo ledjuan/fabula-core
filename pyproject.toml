@@ -3,8 +3,8 @@ requires = ["setuptools>=61"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "orzz-core-community"
-version = "0.1.0"
+name = "fabula-core"
+version = "0.1.1"
 description = "Provider-neutral, evidence-gated workflow engine for reproducible agent collaboration"
 requires-python = ">=3.10"
 license = {file = "LICENSE"}
@@ -12,7 +12,7 @@ readme = "README.md"
 dependencies = []
 
 [project.scripts]
-orzz-core = "orzz_core.__main__:main"
+fabula-core = "fabula_core.__main__:main"
 
 [tool.setuptools.packages.find]
-include = ["orzz_core*"]
+include = ["fabula_core*"]

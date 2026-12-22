@@ -1,6 +1,6 @@
 """Different domain, new adapters, same engine; run with python -m examples.custom_workflow."""
 import json
-from orzz_core import Registry, run, Verdict
+from fabula_core import Registry, run, Verdict
 
 class InventoryProducer:
     def produce(self, request):

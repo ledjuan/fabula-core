@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
-<title id="title">ORZZ Core Community Edition</title><desc id="desc">Evidence-gated workflow. First candidate rejected, corrected candidate passes.</desc>
+<title id="title">FABULA CORE</title><desc id="desc">Evidence-gated workflow. First candidate rejected, corrected candidate passes.</desc>
 <rect width="1200" height="630" rx="24" fill="#101b2d"/>
 <path d="M75 310H1125M75 535H1125" stroke="#304058" stroke-width="2"/>
 <g font-family="system-ui,Arial,sans-serif">
-<text x="76" y="122" font-size="21" font-weight="600" letter-spacing="3.5" fill="#86a8ff">COMMUNITY EDITION · v0.1.0</text>
-<text x="73" y="220" font-size="99" font-weight="750" fill="#f8f4eb">ORZZ Core</text>
+<text x="76" y="122" font-size="21" font-weight="600" letter-spacing="3.5" fill="#86a8ff">OPEN SOURCE PREVIEW · v0.1.1</text>
+<text x="73" y="220" font-size="88" font-weight="750" fill="#f8f4eb">FABULA CORE</text>
 <text x="77" y="274" font-size="34" fill="#c6d3e6">A result is not proof.</text>
 <g fill="#1b2a42" stroke="#405373" stroke-width="2">
 <rect x="76" y="345" width="320" height="72" rx="12"/><rect x="440" y="345" width="320" height="72" rx="12"/><rect x="804" y="345" width="320" height="72" rx="12"/>

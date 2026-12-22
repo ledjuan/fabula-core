@@ -2,10 +2,10 @@ import copy
 import json
 from pathlib import Path
 import unittest
-from orzz_core import Registry, run, Verdict
-from orzz_core.demo import registry
-from orzz_core.checks import Check
-from orzz_core.manifest import parse_manifest
+from fabula_core import Registry, run, Verdict
+from fabula_core.demo import registry
+from fabula_core.checks import Check
+from fabula_core.manifest import parse_manifest
 
 ROOT = Path(__file__).resolve().parents[1]
 def fixture():
